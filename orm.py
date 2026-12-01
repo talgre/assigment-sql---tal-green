@@ -1,3 +1,4 @@
+from datetime import datetime
 from typing import List
 
 from sqlalchemy import inspect
@@ -36,7 +37,7 @@ class Invoice(Base):
     __tablename__ = 'invoices'
 
     InvoiceId: Mapped[int] = mapped_column(primary_key=True)
-    InvoiceDate: Mapped[str]
+    InvoiceDate: Mapped[datetime]
     BillingAddress: Mapped[str]
     BillingCountry: Mapped[str]
     CustomerId: Mapped[int] = mapped_column(ForeignKey("customers.CustomerId"))
